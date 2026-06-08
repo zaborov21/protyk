@@ -1,1 +1,64 @@
-fff
+# IronTrack — iOS Fitness App Prototype
+
+A clean, native iOS SwiftUI prototype for a fitness app, built to run in the
+iOS Simulator. Features a floating **Liquid Glass** pill tab bar (matching the
+reference design), all tab screens, detail screens, and a tab bar that
+**hides on scroll down / reappears on scroll up**.
+
+## Run it
+
+1. Open `IronTrack/IronTrack.xcodeproj` in **Xcode 16+** (Xcode 26 recommended
+   for native Liquid Glass).
+2. Select an iPhone simulator (e.g. iPhone 16 Pro).
+3. Press **⌘R**.
+
+> Deployment target is **iOS 17.0**. On iOS 26 simulators the tab bar uses the
+> real `.glassEffect` API; on iOS 17–25 it falls back to `.ultraThinMaterial`
+> so it runs everywhere.
+
+## What's inside
+
+**Tab bar (floating glass pill, SF Symbols):**
+
+| Slot | SF Symbol | Screen |
+|------|-----------|--------|
+| 1 — Dashboard | `house.fill` | Dashboard |
+| 2 — Nutrition | `fork.knife` | Nutrition (diary) |
+| Center — `+` | `plus` (coral FAB, rotates 45° → ✕) | Quick Add sheet |
+| 4 — Progress | `chart.line.uptrend.xyaxis` | Progress |
+| 5 — Settings | `gearshape.fill` | Settings |
+
+Every screen has a **user icon top-left** and a **notification bell top-right**
+(with badge).
+
+**Screens**
+- Dashboard: coach hero, calories + macro rings, water/steps, today's workout,
+  quick actions, weekly chart, recent activity
+- Nutrition: week strip, daily summary, meal sections, grain calculator
+- Progress: weight headline + sparkline, range picker, stats grid, strength
+  chart, photo compare
+- Settings: profile, appearance (theme + mascot toggle), tracking, privacy
+- Quick Add sheet (the `+`)
+- Detail screens: Food detail, Active workout, Add weight (keypad),
+  Notifications, Profile
+
+**Animations**
+- Tab bar slide/fade out on scroll down, back in on scroll up
+  (`Core/ScrollAware.swift` + `TabBarVisibility`)
+- FAB `+` rotates to ✕ when opening Quick Add
+- Matched-geometry highlight on the selected tab
+
+## Structure
+
+```
+IronTrack/
+  IronTrack.xcodeproj
+  IronTrack/
+    IronTrackApp.swift        app entry
+    RootView.swift            tab container + floating tab bar
+    Core/                     DesignSystem, GlassModifier, ScrollAware
+    Components/               Components, GlassTabBar
+    Screens/                  Dashboard, Nutrition, Progress, Settings, QuickAdd
+    Screens/Details/          FoodDetail, ActiveWorkout, AddWeight, Notifications, Profile
+    Assets.xcassets
+```
